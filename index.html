@@ -794,57 +794,7 @@ footer{background:#080808;border-top:1px solid #141414;padding:3.5rem 3rem 2rem;
   <div style="display:flex;justify-content:center;margin-bottom:2rem;gap:0;border:1px solid #2a2a2a;border-radius:6px;overflow:hidden;width:fit-content;margin-left:auto;margin-right:auto;" id="branch-tabs">
     <button class="ptab active" onclick="switchBranch('a',this)">Baguihati Branch</button>
   </div>
-  <div class="pricing-grid" id="pricing-grid">
-    <div class="price-card">
-      <div class="plan-label">1 Month</div>
-      <h3><sup>₹</sup>1,000</h3>
-      <ul>
-        <li><span class="ck2">✓</span> Full gym access</li>
-        <li><span class="ck2">✓</span> 2 group classes/wk</li>
-        <li><span class="ck2">✓</span> Locker room</li>
-        <li style="color:#333"><span style="color:#333">✗</span> Personal trainer</li>
-      </ul>
-      <p class="price-note">+ ₹500 one-time registration</p>
-      <button class="btn-card btn-card-o" onclick="window.open('https://wa.me/917980062511?text=Hi%20AS%20POWERHOUSE!%20I%20am%20interested%20in%20the%201%20Month%20plan%20for%20%E2%82%B91%2C000.%20Please%20share%20more%20details.','_blank')">Enroll Now</button>
-    </div>
-    <div class="price-card">
-      <div class="plan-label">3 Months</div>
-      <h3><sup>₹</sup>2,700</h3>
-      <ul>
-        <li><span class="ck2">✓</span> Full gym access</li>
-        <li><span class="ck2">✓</span> Unlimited group classes</li>
-        <li><span class="ck2">✓</span> Locker room</li>
-        <li><span class="ck2">✓</span> Fitness assessment</li>
-      </ul>
-      <p class="price-note">+ ₹500 one-time registration</p>
-      <button class="btn-card btn-card-o" onclick="window.open('https://wa.me/917980062511?text=Hi%20AS%20POWERHOUSE!%20I%20am%20interested%20in%20the%203%20Month%20plan%20for%20%E2%82%B92%2C700.%20Please%20share%20more%20details.','_blank')">Enroll Now</button>
-    </div>
-    <div class="price-card pop">
-      <div class="pop-badge">MOST POPULAR</div>
-      <div class="plan-label">6 Months</div>
-      <h3><sup>₹</sup>4,500</h3>
-      <ul>
-        <li><span class="ck2">✓</span> 24/7 gym access</li>
-        <li><span class="ck2">✓</span> Unlimited group classes</li>
-        <li><span class="ck2">✓</span> Nutrition coaching</li>
-        <li><span class="ck2">✓</span> Body composition check</li>
-      </ul>
-      <p class="price-note">+ ₹500 one-time registration</p>
-      <button class="btn-card btn-card-g" onclick="window.open('https://wa.me/917980062511?text=Hi%20AS%20POWERHOUSE!%20I%20am%20interested%20in%20the%206%20Month%20plan%20for%20%E2%82%B94%2C500.%20Please%20share%20more%20details.','_blank')">Enroll Now</button>
-    </div>
-    <div class="price-card">
-      <div class="plan-label">1 Year</div>
-      <h3><sup>₹</sup>6,500</h3>
-      <ul>
-        <li><span class="ck2">✓</span> 24/7 priority access</li>
-        <li><span class="ck2">✓</span> All classes included</li>
-        <li><span class="ck2">✓</span> Full nutrition plan</li>
-        <li><span class="ck2">✓</span> 2 PT sessions/month</li>
-      </ul>
-      <p class="price-note">+ ₹500 one-time registration</p>
-      <button class="btn-card btn-card-o" onclick="window.open('https://wa.me/917980062511?text=Hi%20AS%20POWERHOUSE!%20I%20am%20interested%20in%20the%201%20Year%20plan%20for%20%E2%82%B96%2C500.%20Please%20share%20more%20details.','_blank')">Enroll Now</button>
-    </div>
-  </div>
+  <div class="pricing-grid" id="pricing-grid"></div>
   <p style="text-align:center;color:#555;font-size:.8rem;margin-top:1.5rem;">Personal Trainer add-on: ₹2,500/month</p>
 </section>
 
@@ -1051,4 +1001,15 @@ document.getElementById('hamburger').addEventListener('click', function() {
 });
 
 // Smooth scroll for all anchor links
-document.querySelectorAll('a[href^="#"]').forEach(a
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>
