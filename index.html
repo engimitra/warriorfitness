@@ -973,9 +973,9 @@ footer{background:#080808;border-top:1px solid #141414;padding:3.5rem 3rem 2rem;
     <div class="f-col">
       <h5>Contact</h5>
       <ul>
-        <li><a href="/cdn-cgi/l/email-protection#d7a5bcb1bea3b9b2a4a497b0bab6bebbf9b4b8ba"><span class="__cf_email__" data-cfemail="06746d606f726863757546616b676f6a2865696b">[email&#160;protected]</span></a></li>
-        <li><a href="tel:+91 9330762917">+91 9330762917</a></li>
-        <li><a href="#branches">Saltlake Branch</a></li>
+        <li><a href="mailto:info@unbeatenkaikhali.com">info@unbeatenkaikhali.com</a></li>
+        <li><a href="tel:+919330762917">+91 9330762917</a></li>
+        <li><a href="#branches">Kaikhali Branch</a></li>
         <li><a href="https://wa.me/919330762917" target="_blank">WhatsApp Us</a></li>
       </ul>
     </div>
@@ -991,7 +991,7 @@ footer{background:#080808;border-top:1px solid #141414;padding:3.5rem 3rem 2rem;
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 const pricingData = {
   a: [
     {label:'1 Month',price:'1,000',features:['Full gym access','2 group classes/wk','Locker room'],missing:'Personal trainer',pop:false},
@@ -1008,6 +1008,7 @@ const pricingData = {
 };
 
 function makeCardHTML(d) {
+  const waUrl = 'https://wa.me/919330762917?text=Hi%20UNBEATEN%20KAIKHALI!%20I%20am%20interested%20in%20the%20' + encodeURIComponent(d.label) + '%20plan%20for%20%E2%82%B9' + d.price + '.%20Please%20share%20more%20details.';
   return `<div class="price-card ${d.pop?'pop':''}">
     ${d.pop?'<div class="pop-badge">MOST POPULAR</div>':''}
     <div class="plan-label">${d.label}</div>
@@ -1017,7 +1018,7 @@ function makeCardHTML(d) {
       ${d.missing?`<li style="color:#333"><span style="color:#333">&#10007;</span> ${d.missing}</li>`:''}
     </ul>
     <p class="price-note">+ &#8377;500 one-time registration</p>
-    <button class="btn-card ${d.pop?'btn-card-g':'btn-card-o'}" onclick="window.open('https://wa.me/919123979057?text=Hi%20JK%20Fitness%20Studio!%20I%20am%20interested%20in%20the%20'+encodeURIComponent(d.label)+'%20plan.%20Please%20share%20details.','_blank')">Enroll Now</button>
+    <button class="btn-card ${d.pop?'btn-card-g':'btn-card-o'}" onclick="window.open('${waUrl}','_blank')">Enroll Now</button>
   </div>`;
 }
 
