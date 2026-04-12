@@ -257,7 +257,10 @@ section{padding:5rem 3rem;}
 .pricing-tabs{display:flex;justify-content:center;gap:0;margin-bottom:3rem;border:1px solid #2a2a2a;border-radius:6px;overflow:hidden;width:fit-content;margin-left:auto;margin-right:auto;}
 .ptab{background:transparent;border:none;color:#888;padding:.65rem 2rem;font-size:.875rem;cursor:pointer;transition:all .2s;font-weight:600;}
 .ptab.active{background:var(--g);color:#000;}
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.pricing-grid{display:block;}
+.pricing-scroll-wrap{overflow:hidden;width:100%;}
+.pricing-scroll-track{display:flex;gap:1.2rem;width:max-content;animation:pricingScroll 16s linear infinite;}
+.pricing-scroll-track .price-card{flex-shrink:0;width:280px;padding:2rem 1.5rem;}
 .price-card{background:var(--dk3);border:1px solid #222;border-radius:8px;padding:2rem 1.5rem;text-align:center;transition:all .3s;}
 .price-card:hover{border-color:var(--g);transform:translateY(-4px);}
 .price-card.pop{border-color:var(--g);background:#060f00;}
@@ -443,7 +446,6 @@ footer{background:#080808;border-top:1px solid #141414;padding:3.5rem 3rem 2rem;
   .testi-section .sec-title{padding:0 1.5rem;}
 
   /* Pricing */
-  .pricing-grid{grid-template-columns:1fr 1fr;}
 
   /* Trainers */
   .trainers-grid{grid-template-columns:1fr 1fr;}
@@ -500,11 +502,8 @@ footer{background:#080808;border-top:1px solid #141414;padding:3.5rem 3rem 2rem;
   /* Hours table */
   .hours-table td{font-size:.8rem;padding:.6rem .3rem;}
 
-  /* Pricing — single-row marquee */
-  .pricing-grid{display:block !important;}
-  .pricing-scroll-wrap{overflow:hidden;width:100%;}
-  .pricing-scroll-track{display:flex;gap:1rem;width:max-content;animation:pricingScroll 16s linear infinite;}
-  .pricing-scroll-track .price-card{flex-shrink:0;width:75vw;max-width:260px;padding:1.4rem 1.1rem;}
+  /* Pricing — mobile card sizing */
+  .pricing-scroll-track .price-card{width:75vw;max-width:260px;padding:1.4rem 1.1rem;}
   .price-card h3{font-size:2rem;}
 
   /* Trainers — single column */
@@ -1027,13 +1026,9 @@ function switchBranch(branch, el) {
   el.classList.add('active');
   const grid = document.getElementById('pricing-grid');
   const data = pricingData[branch];
-  if (window.innerWidth <= 480) {
-    // Duplicate all 4 cards for seamless loop
-    const cards = [...data, ...data].map(makeCardHTML).join('');
-    grid.innerHTML = `<div class="pricing-scroll-wrap"><div class="pricing-scroll-track">${cards}</div></div>`;
-  } else {
-    grid.innerHTML = data.map(makeCardHTML).join('');
-  }
+  // Always render as scrolling marquee (duplicate cards for seamless loop)
+  const cards = [...data, ...data].map(makeCardHTML).join('');
+  grid.innerHTML = `<div class="pricing-scroll-wrap"><div class="pricing-scroll-track">${cards}</div></div>`;
 }
 
 // Init pricing display (handles mobile marquee on first load)
@@ -1056,4 +1051,4 @@ document.getElementById('hamburger').addEventListener('click', function() {
 });
 
 // Smooth scroll for all anchor links
-document.querySelectorAll('a[href^="#"]').forEach(a 
+document.querySelectorAll('a[href^="#"]').forEach(a
